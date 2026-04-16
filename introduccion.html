@@ -1,0 +1,808 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Persistencia en Java 5: una guía práctica">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/es-jpa-juin-2007/introduccion.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="-jpa-entidades.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>1. Introducción - Persistencia en Java 5: una guía práctica</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Persistencia en Java 5: una guía práctica";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-introduccion" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Persistencia en Java 5: una guía práctica" class="md-header__button md-logo" aria-label="Persistencia en Java 5: una guía práctica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Persistencia en Java 5: una guía práctica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Introducción
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/es-jpa-juin-2007" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Persistencia en Java 5: una guía práctica" class="md-nav__button md-logo" aria-label="Persistencia en Java 5: una guía práctica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Persistencia en Java 5: una guía práctica
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/es-jpa-juin-2007" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bienvenido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="introduccion.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-herramientas-utilizadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Herramientas utilizadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-configuracion-del-proyecto-eclipse-para-los-ejemplos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Configuración del proyecto Eclipse para los ejemplos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-jpa-entidades.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.  JPA entidades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jpa-en-una-arquitectura-multicapa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. JPA en una arquitectura multicapa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Conclusión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apendices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Apéndices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-introduccion">1. <span style="color: #365f91">Introducción</span></h1>
+<h2 id="11-objetivos">1.1. <span style="color: #4f81bd">Objetivos</span></h2>
+<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQDtLJxajOB8SbEORhYG_S_5AbJO6L-eHCcUqHiV6bLfBQs?e=6MqU6o">AQUÍ</a>|.</p>
+<p>Los ejemplos del documento están disponibles |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=XFHdE4">AQUÍ</a>|.</p>
+<p>El objetivo aquí es explorar los principales conceptos de data persistencia utilizando el JPA API (Java Persistence API). Después de leer este documento y probar los ejemplos, el lector debería haber adquirido las bases necesarias para luego valerse por sí mismo.</p>
+<p>El JPA API es relativamente nuevo. Sólo está disponible desde JDK 1.5. La capa JPA tiene su lugar en una arquitectura multinivel. Consideremos una arquitectura de tres capas bastante común:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006870000011D90417578.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000006870000011D90417578.png" /></td></tr></table>
+
+<ul>
+<li>La capa [1], denominada aquí [ui] (User Interface), es la capa que interactúa con el usuario a través de un GUI de Swing, una interfaz de consola o una interfaz web. Su papel es proporcionar data del usuario a la capa [2] o presentar data proporcionados por la capa [2] al usuario.</li>
+<li>La capa [2], denominada aquí [de negocio], es la que aplica las llamadas reglas de negocio, es decir, la lógica específica de la aplicación, sin preocuparse de la procedencia del data que recibe ni del destino de los resultados que produce.</li>
+<li>La capa [3], denominada aquí [DAO] (Data Acceso Object), es la capa que proporciona a la capa [2] data prealmacenados (archivos, bases de datos, etc.) y almacena algunos de los resultados proporcionados por la capa [2].</li>
+<li>La capa [JDBC] es la capa estándar utilizada en Java para acceder a las bases de datos. Se conoce comúnmente como el controlador DBMS del JDBC.</li>
+</ul>
+<p>Se han realizado numerosos esfuerzos para facilitar a los desarrolladores el write de estas distintas capas. Entre ellas, JPA pretende simplificar el desarrollo de la capa [DAO], que gestiona las llamadas data persistentes, de ahí el nombre de API (Java Persistence API). Una solución que ha ganado tracción en los últimos años en este campo es <strong>Hibernate</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006950000011E3D831AFC.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.055cm;" class="odt-zoomable" data-zoom-src="images/10000000000006950000011E3D831AFC.png" /></td></tr></table>
+
+<p>La capa [Hibernate] se sitúa entre la capa [DAO] escrita por el desarrollador y la capa [JDBC]. Hibernate es un ORM (Object-Relational Mapping), una herramienta que tiende un puente entre el mundo relacional de las bases de datos y el mundo de los objetos manipulados por Java. El desarrollador de la capa [DAO] ya no ve la capa [JDBC] ni las tablas de la base de datos cuyo contenido desea utilizar. Sólo ve la representación object de la base de datos, proporcionada por la capa [Hibernate]. El puente entre las tablas de la base de datos y los objetos manipulados por la capa [DAO] se establece principalmente de dos maneras:</p>
+<ul>
+<li>mediante archivos de configuración de tipo XML</li>
+<li>mediante anotaciones Java en el código, una técnica disponible sólo desde JDK 1.5</li>
+</ul>
+<p>La capa [Hibernate] es una capa de abstracción diseñada para ser lo más transparente posible. El objetivo ideal es que el desarrollador de la capa [DAO] ignore por completo que está trabajando con una base de datos. Esto es factible si no es él quien escribe la configuración que sirve de puente entre el mundo relacional y el mundo object. La configuración de este puente es bastante delicada y requiere cierta experiencia.</p>
+<p>La capa [4] object, que refleja la base de datos, se denomina &quot;contexto de persistencia&quot; Una capa [DAO] basada en Hibernate realiza operaciones de persistencia (CRUD: crear, read, actualizar, eliminar) en los objetos del contexto de persistencia; estas operaciones son traducidas por Hibernate a sentencias SQL. Para las operaciones de consulta de la base de datos (SQL SELECT), Hibernate proporciona a los desarrolladores un HQL (Lenguaje de consulta de Hibernate) para consultar el contexto de persistencia [4] en lugar de la propia base de datos.</p>
+<p>Hibernate es popular pero complejo de dominar. La curva de aprendizaje, a menudo presentada como fácil, es en realidad bastante empinada. En cuanto se dispone de una base de datos con tablas que presentan relaciones de uno a muchos o de muchos a muchos, la configuración del puente relacional a objeto supera las capacidades del principiante medio. Los errores de configuración pueden dar lugar a aplicaciones de bajo rendimiento.</p>
+<p>En el mundo comercial, existía un producto equivalente a Hibernate llamado Toplink:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006C20000012271EFE4FA.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/10000000000006C20000012271EFE4FA.png" /></td></tr></table>
+
+<p>Ante el éxito de los productos ORM, Sun, creador de Java, decidió estandarizar una capa ORM mediante una especificación llamada JPA, que se publicó junto con Java 5. La especificación JPA fue implementada tanto por <strong>Toplink</strong> y <strong>Hibernate</strong>. Toplink, que era un producto comercial, ha pasado a ser de código abierto. Con JPA, la arquitectura anterior pasa a ser la siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006BD00000122CB1D6B40.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.027cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BD00000122CB1D6B40.png" /></td></tr></table>
+
+<p>La capa [DAO] interactúa ahora con la especificación JPA, un conjunto de interfaces. Los desarrolladores han salido ganando con esta normalización. Antes, si un desarrollador cambiaba su capa ORM, también tenía que cambiar su capa [DAO], que se había escrito para interactuar con un ORM específico. Ahora, write una capa [DAO] que interactúa con una capa JPA. Independientemente del producto que implemente la capa JPA, la interfaz presentada a la capa [DAO] sigue siendo la misma.</p>
+<p>Este documento presentará ejemplos de JPA en diversos ámbitos:</p>
+<ul>
+<li>En primer lugar, nos centraremos en el puente relacional/object que construye la capa ORM. Esta se creará utilizando anotaciones de Java 5 para bases de datos en las que encontramos relaciones de tablas del tipo:<ul>
+<li>uno a uno</li>
+<li>uno a muchos</li>
+<li>muchos-a-muchos </li>
+</ul>
+</li>
+</ul>
+<p>Para ilustrar este ámbito, crearemos las siguientes arquitecturas de prueba:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006BF000001181CBAA76F.png" style="display:inline-block; margin:4px;width:17.997cm;height:2.917cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BF000001181CBAA76F.png" /></td></tr></table>
+
+<p>Nuestros programas de prueba serán aplicaciones de consola que consultarán directamente la capa JPA. Al hacerlo, exploraremos los principales métodos de la capa JPA. Trabajaremos en un entorno Java SE (Standard Edition). JPA funciona tanto en entornos Java SE como Java EE5 (Enterprise Edition).</p>
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Una vez que dominemos tanto la configuración del puente relacional/object como el uso de los métodos de la capa JPA, volveremos a una arquitectura multicapa más tradicional:</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006F6000001712DB9AB08.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.727cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F6000001712DB9AB08.png" /></td></tr></table>
+
+<p>Se accederá a la capa [JPA] a través de una arquitectura de dos niveles formada por las capas [business] y [DAO]. Para unir estas capas se utilizará el framework Spring [7], seguido del contenedor JBoss EJB3.</p>
+<p>Antes hemos mencionado que JPA está disponible en los entornos SE y EE5. El entorno Java EE5 proporciona numerosos servicios para acceder a data persistentes, incluyendo pools de conexión, gestores de transacciones y más. Puede ser beneficioso para un desarrollador aprovechar estos servicios. El entorno Java EE5 aún no está ampliamente adoptado (mayo de 2007). Actualmente está disponible en <em>Servidor de aplicaciones Sun 9.x (Glassfish)</em>. Un servidor de aplicaciones es esencialmente un servidor de aplicaciones web. Si construyes una aplicación gráfica independiente usando Swing, no puedes utilizar el entorno EE y los servicios que proporciona. Esto es un problema. Estamos empezando a ver entornos EE &quot;stand-alone&quot;, i.e., aquellos que se pueden utilizar fuera de un servidor de aplicaciones. Este es el caso de JBos EJB3, que utilizaremos en este documento.</p>
+<p>En un entorno EE5, las capas se implementan mediante objetos denominados EJBs (Enterprise Java Beans). En versiones anteriores de EE, EJBs (EJB 2.x) se consideraban difíciles de implementar y probar, y a veces su rendimiento era insuficiente. Se distingue entre beans EJB 2.x de &quot;entidad&quot; y beans EJB 2.x de &quot;sesión&quot;. En resumen, una EJB 2.x &quot;entidad&quot; corresponde a una fila de tabla de base de datos, y una EJB 2.x &quot;sesión&quot; es un object utilizado para implementar las capas [de negocio] y [DAO] de una arquitectura multicapa. Una de las principales críticas a las capas implementadas con EJBs es que sólo pueden utilizarse dentro de contenedores EJB, un servicio proporcionado por el entorno EE. Esto hace que las pruebas unitarias sean problemáticas. Así, en el diagrama anterior, las pruebas unitarias de las capas [business] y [DAO] construidas con EJBs requerirían configurar un servidor de aplicaciones, una operación bastante engorrosa que no anima realmente al desarrollador a realizar pruebas con frecuencia.</p>
+<p>En <strong>Spring</strong> se creó como respuesta a la complejidad de EJB2. Spring proporciona, dentro de un entorno SE, un número significativo de los servicios que suelen proporcionar los entornos EE. Así, en la sección &quot;Data Persistencia&quot; que nos ocupa, Spring proporciona los pools de conexión y los gestores de transacciones que necesitan las aplicaciones. La aparición de Spring ha fomentado la cultura de las pruebas unitarias, que de repente se han vuelto mucho más fáciles de implementar. Spring permite la implementación de capas de aplicación utilizando objetos Java estándar (POJOs, Plain Old/Ordinary Java Objects), permitiendo su reutilización en otros contextos.  Por último, integra numerosas herramientas de terceros de forma bastante transparente, en particular herramientas de persistencia como Hibernate, iBatis, ...  </p>
+<p>Java EE 5 se diseñó para subsanar las deficiencias de la especificación EE anterior. EJB 2.x ha evolucionado hasta convertirse en EJB 3. Se trata de POJOs anotados con etiquetas que los designan como objetos especiales cuando están dentro de un contenedor EJB 3. Dentro del contenedor, el EJB3 puede aprovechar los servicios del contenedor (pool de conexiones, gestor de transacciones, etc.). Fuera del contenedor EJB3, el EJB3 se convierte en un object Java estándar. Sus anotaciones EJB son ignoradas.</p>
+<p>Arriba, hemos representado Spring y JBoss EJB3 como una posible infraestructura (framework) para nuestra arquitectura multinivel. Es esta infraestructura la que proporcionará los servicios que necesitamos: un pool de conexiones y un gestor de transacciones.</p>
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Con Spring, las capas se implementarán utilizando POJOs. Éstas accederán a los servicios de Spring (pool de conexiones, gestor de transacciones) mediante inyección de dependencias en estos POJOs: al construirlas, Spring inyecta referencias a los servicios que necesitarán.</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">JBoss EJB3 es un contenedor EJB capaz de ejecutarse fuera de un servidor de aplicaciones. Su principio de funcionamiento (desde la perspectiva del desarrollador) es análogo al descrito para Spring. Encontraremos algunas diferencias.</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Concluiremos este documento con un ejemplo de aplicación web de tres niveles, básico pero representativo:</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000071C0000016E67BAC4C9.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.62cm;" class="odt-zoomable" data-zoom-src="images/100000000000071C0000016E67BAC4C9.png" /></td></tr></table>
+
+<h2 id="12-referencias">1.2. <span style="color: #4f81bd">Referencias</span></h2>
+<p>[<strong>ref1</strong>]:  <strong>Java Persistence with Hibernate, por Christian Bauer y Gavin King, publicado por Manning</strong>.</p>
+<p>[<strong>ref1</strong>] es el documento que ha servido de base para lo que sigue. Se trata de un exhaustivo libro de más de 800 páginas sobre el uso del ORM de Hibernate en dos contextos diferentes: con o sin JPA. De hecho, el uso de Hibernate sin JPA sigue siendo relevante para los desarrolladores que utilicen JDK 1.4 o anterior, ya que JPA no apareció hasta JDK 1.5.</p>
+<p>Después de haber read más de tres cuartas partes del libro y hojeado el resto, me ha parecido que todo lo que contiene este documento es útil. El usuario experimentado de Hibernate debería estar familiarizado con casi toda la información proporcionada en las 800 páginas. Christian Bauer y Gavin King han sido minuciosos, pero rara vez hasta el punto de describir situaciones con las que uno nunca se encontrará. Merece la pena leerlo todo. El libro está escrito con un estilo didáctico: hay un auténtico esfuerzo por no dejar nada en el tintero. El hecho de que se haya escrito para utilizar Hibernate tanto con JPA como sin JPA supone un reto para quienes sólo estén interesados en una u otra de estas tecnologías. Por ejemplo, los autores describen, mediante numerosos ejemplos, el puente relacional/object en ambos contextos. Los conceptos utilizados son muy similares, ya que JPA se inspiró en gran medida en Hibernate. Pero hay algunas diferencias. Tanto es así que algo que es true para Hibernate puede dejar de ser true para JPA, y esto acaba creando confusión en el lector.</p>
+<p>Los autores proporcionan ejemplos de aplicaciones de tres niveles en el contexto de un contenedor EJB3. No hablan de Spring. Veremos en un ejemplo que Spring es, sin embargo, más sencillo de usar y tiene un alcance más amplio que el contenedor JBoss EJB3 utilizado en [<strong>ref1</strong>]. No obstante, &quot;<strong>Persistencia Java con Hibernate</strong>&quot;es un libro excelente que recomiendo por todos los fundamentos que enseña sobre ORMs.</p>
+<p>Utilizar un ORM es complejo para un principiante.</p>
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Hay conceptos que entender para configurar el puente relacional/object. </p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Existe el concepto de contexto de persistencia con sus nociones de objetos en estado &quot;persistente&quot;, &quot;separado&quot; o &quot;nuevo&quot;</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Están los mecanismos que rodean la persistencia (transacciones, grupos de conexión), que suelen ser servicios proporcionados por un contenedor</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Hay que configurar parámetros relacionados con el rendimiento (caché de segundo nivel)</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">...</p>
+
+<p>Introduciremos estos conceptos mediante ejemplos. No profundizaremos en la teoría que los sustenta. Nuestro objetivo es simplemente, en cada caso, que el lector comprenda el ejemplo y lo interiorice hasta el punto de que pueda hacer modificaciones por sí mismo o aplicarlo en un contexto diferente.</p>
+<h2 id="13-herramientas-utilizadas">1.3. <span style="color: #4f81bd">Herramientas utilizadas</span></h2>
+<p>Los ejemplos de este documento utilizan las siguientes herramientas. Algunas se describen en los apéndices (descarga, instalación, configuración, uso). En tales casos, indicamos el número de párrafo y de página.</p>
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">a JDK 1.6 (sección[<u><span style="color: #0563c1"> 5.1</span></u>](#java))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">el IDE de desarrollo Java de Eclipse 3.2.2 (sección[<u><span style="color: #0563c1"> 5.2</span></u>](#eclipse322))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Plugin Eclipse WTP (Web Tools Package) (sección[<u><span style="color: #0563c1"> 5.2.3</span></u>](#eclipse-callisto))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Eclipse SQL Plugin del explorador (sección[<u><span style="color: #0563c1"> 5.2.6</span></u>](#sqlexplorer))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">el plugin Eclipse Hibernate Tools (sección[<u><span style="color: #0563c1"> 5.2.5</span></u>](#hibernate-tools))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Plugin TestNG de Eclipse (sección[<u><span style="color: #0563c1"> 5.2.4</span></u>](#testng))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Contenedor de servlets Tomcat 5.5.23 (sección[<u><span style="color: #0563c1"> 5.3</span></u>](#tomcat55))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Firebird 2.1 DBMS (sección[<u><span style="color: #0563c1"> 5.4</span></u>](#firebird20))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">MySQL 5 DBMS (Sección[<u><span style="color: #0563c1"> 5.5</span></u>](#mysql5))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">PostgreSQL DBMS (Sección[<u><span style="color: #0563c1"> 5.6</span></u>](#postgresql))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Oracle 10g Express DBMS (Sección[<u><span style="color: #0563c1"> 5.7</span></u>](#oracle10g))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">SQL Server 2005 Express DBMS (sección[<u><span style="color: #0563c1"> 5.8</span></u>](#sqlserver2005))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">HSQLDB DBMS (Sección[<u><span style="color: #0563c1"> 5.9</span></u>](#hsqldb))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Apache Derby DBMS (Sección[<u><span style="color: #0563c1"> 5.10</span></u>](#db-derby))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">Spring 2.1 (Sección[<u><span style="color: #0563c1"> 5.11</span></u>](#spring2))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">JBoss EJB3 contenedor (sección[<u><span style="color: #0563c1"> 5.12</span></u>](#jbossejb3))</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;"><span style="color: #4f81bd"><a id="refheadingtoc2727472412707654"></a>Descargar el ejemplo e<a id="dvp-jpa-exemples"></a> </span></p>
+
+<p>En el sitio web de este documento, los ejemplos tratados pueden <a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=XFHdE4"><u><span style="color: #0563c1">descargar</span></u></a> como ZIP file, que, una vez extraído, crea la siguiente carpeta:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006A2000001C4C509CA4E.png" style="display:inline-block; margin:4px;width:17.997cm;height:4.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000006A2000001C4C509CA4E.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [1]: la estructura de directorios de los ejemplos</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [2]: la carpeta &lt;anexos&gt; contiene elementos presentados en la sección APPENDICES, párrafo[<u><span style="color: #0563c1"> 5</span></u>](#annexes). En particular, la carpeta &lt;jdbc&gt; contiene los controladores JDBC para el DBMSs utilizado en los ejemplos del tutorial.</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [3]: la carpeta &lt;lib&gt; agrupa los distintos archivos .jar utilizados por el tutorial en 5 carpetas</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">[4]: La carpeta &lt;lib/divers&gt; contiene los archivos:</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">JDBC controladores para el DBMS</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">for the unit testing tool [TestNG]</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">la herramienta de registro [log4j]</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006AB000002A2606FA89D.png" style="display:inline-block; margin:4px;width:17.997cm;height:7.107cm;" class="odt-zoomable" data-zoom-src="images/10000000000006AB000002A2606FA89D.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [5]: los archivos para la implementación JPA/Hibernate y las herramientas de terceros necesarias para Hibernate</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [6]: los archivos para la implementación de JPA/Toplink</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [7]: los archivos de Spring 2.x y las herramientas de terceros necesarias para Spring</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [8]: los archivos del contenedor JBoss EJB3</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000064A000001D485AAE99C.png" style="display:inline-block; margin:4px;width:17.997cm;height:5.232cm;" class="odt-zoomable" data-zoom-src="images/100000000000064A000001D485AAE99C.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [9]: la carpeta &lt;hibernate&gt; contiene ejemplos que utilizan la capa de persistencia JPA/Hibernate</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [10]: la carpeta &lt;hibernate/direct&gt; contiene ejemplos en los que la capa JPA se utiliza directamente con un programa de tipo [Main].</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [11] y [12]: ejemplos en los que la capa JPA se utiliza a través de las capas [business] y [DAO] en una arquitectura multicapa, que es el caso de uso estándar. Los servicios (pool de conexiones, gestor de transacciones) utilizados por las capas [business] y [DAO] son proporcionados por Spring [11] o por JBoss EJB3 [12].</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006370000012F4402DCE1.png" style="display:inline-block; margin:4px;width:17.997cm;height:3.427cm;" class="odt-zoomable" data-zoom-src="images/10000000000006370000012F4402DCE1.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">En [13]: La carpeta &lt;toplink&gt; incluye los ejemplos de la carpeta &lt;hibernate&gt; [9], pero esta vez con una capa de persistencia JPA/Toplink en lugar de JPA/Hibernate. No hay carpeta &lt;jbossejb3&gt; en [13] porque no fue posible hacer funcionar un ejemplo donde la capa de persistencia es proporcionada por Toplink y los servicios por el contenedor JBoss EJB3.</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">En [14]: una carpeta &lt;web&gt; contiene tres ejemplos de aplicaciones web con una capa de persistencia JPA:</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">[15]: un ejemplo con Spring / JPA / Hibernate</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">[16]: el mismo ejemplo con Spring / JPA / Toplink</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">[17]: el mismo ejemplo con JBoss EJB3 / JPA / Hibernate. Este ejemplo no funciona, probablemente debido a un problema de configuración no resuelto. No obstante, se ha incluido para que el lector pueda examinarlo y, posiblemente, encontrar una solución a este problema.</p>
+
+<p>En el tutorial se hace referencia con frecuencia a esta estructura de directorios, sobre todo al probar los ejemplos tratados. Se recomienda a los lectores que descarguen estos ejemplos y los instalen. En adelante, nos referiremos a la estructura de directorios descrita anteriormente como &lt;<strong>ejemplos</strong>&gt;.</p>
+<p><a id="eclipse-libraries"></a></p>
+<h2 id="14-configuracion-del-proyecto-eclipse-para-los-ejemplos">1.4. <span style="color: #4f81bd">Configuración del proyecto Eclipse para los ejemplos</span></h2>
+<p>Los ejemplos utilizan bibliotecas &quot;de usuario&quot;. Se trata de archivos .jar agrupados bajo un mismo nombre. Cuando una biblioteca de este tipo se incluye en el archivo <em>ruta de clase</em>todos los archivos que contenga se incluirán en ese classpath. Veamos cómo hacer esto en Eclipse:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007340000019CF066E0F9.png" style="display:inline-block; margin:4px;width:17.997cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000007340000019CF066E0F9.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [1]: [Ventana / Preferencias / Java / Ruta de compilación / Bibliotecas de usuario]</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [2]: crear una nueva biblioteca</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [3]: dale un nombre y confirma</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004CB000001A00A6A37FB.png" style="display:inline-block; margin:4px;width:16.233cm;height:5.503cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CB000001A00A6A37FB.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [4]: seleccione el JARs que formará parte de la biblioteca [jpa-divers]</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [5]: seleccionar todos los JARs de la carpeta &lt;examples&gt;/lib/divers</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000654000001910A67AD0A.png" style="display:inline-block; margin:4px;width:17.997cm;height:4.456cm;" class="odt-zoomable" data-zoom-src="images/1000000000000654000001910A67AD0A.png" /></td></tr></table>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [6]: se ha definido la biblioteca de usuario [jpa-divers]</p>
+
+<p style="font-size: 28px; font-weight: bold; margin-bottom: 1em; line-height: 1.2; color: #2c3e50;">en [7]: repite el mismo proceso para crear 4 bibliotecas más:</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Biblioteca</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Biblioteca JAR carpeta</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>jpa-hibernate
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/hibernate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>jpa-toplink
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/toplink</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>jpa-spring
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/spring</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>jpa-jbossejb3
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/jbossejb3</div></td></tr></table>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://tahe.developpez.com" target="_blank">
+          https://tahe.developpez.com
+        </a>
+        <br>
+        Este tutorial, escrito por <strong>Serge Tahé</strong>, se pone a disposición del público bajo los términos de la
+<em>Creative Commons Reconocimiento – No comercial –
+Compartir igual 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
