@@ -18,7 +18,7 @@
         <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="-entidades-jpa.html">
+        <link rel="next" href="las-entidades-jpa.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -396,10 +398,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-descarga-del-ejemplo-e" class="md-nav__link">
+  <a href="#14-descarga-de-los-ejemplos-de-e" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.4. Descarga del ejemplo e
+        1.4. Descarga de los ejemplos de e
       
     </span>
   </a>
@@ -407,10 +409,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-configuracion-del-proyecto-eclipse-para-los-ejemplos" class="md-nav__link">
+  <a href="#15-configuracion-de-los-proyectos-eclipse-de-los-ejemplos-de" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.5. -Configuración del proyecto Eclipse para los ejemplos
+        1.5. Configuración de los proyectos Eclipse de los ejemplos de
       
     </span>
   </a>
@@ -432,14 +434,14 @@
   
   
     <li class="md-nav__item">
-      <a href="-entidades-jpa.html" class="md-nav__link">
+      <a href="las-entidades-jpa.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2.  Entidades JPA
+    2. Las entidades JPA
   
 
     
@@ -552,180 +554,257 @@
 
 <h1 id="1-introduccion">1. <span style="color: #365f91">Introducción</span></h1>
 <h2 id="11-objetivos">1.1. <span style="color: #4f81bd">Objetivos</span></h2>
-<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAHrA4rNnVEQ6YBcjXa0YP4Ac7uOyWNHFjV3xjQTpDgJf4?e=syX70r">AQUÍ</a>|.</p>
-<p>Los ejemplos del documento están disponibles |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=A9CLg3">AQUÍ</a>|.</p>
-<p>El objetivo es explorar los conceptos principales de la persistencia de datos utilizando la API JPA (Java Persistence API). Tras leer este documento y probar los ejemplos, el lector debería haber adquirido los fundamentos necesarios para valerse por sí mismo.</p>
-<p>La API JPA es relativamente nueva. Solo está disponible desde JDK 1.5. La capa JPA tiene su lugar en una arquitectura de múltiples capas. Consideremos una arquitectura de tres capas bastante común:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006870000011D90417578.png" width="680" height="116" style="display:inline-block; margin:4px;width:17.997cm;height:3.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000006870000011D90417578.png" /></td></tr></table>
+<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAHrA4rNnVEQ6YBcjXa0YP4Ac7uOyWNHFjV3xjQTpDgJf4?e=NAohQu">AQUÍ</a>|.</p>
+<p>Los ejemplos del documento están disponibles |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=erl76W">AQUÍ</a>|.</p>
+<p>Aquí nos proponemos descubrir los conceptos principales de la persistencia de datos con el API JPA (Java Persistence Api). Tras leer este documento y probar los ejemplos, el lector debería haber adquirido los fundamentos necesarios para poder valerse por sí mismo.</p>
+<p>API JPA es reciente. Solo está disponible a partir de JDK 1.5. La capa JPA tiene su lugar en una arquitectura multicapa. Consideremos una arquitectura bastante extendida, la de tres capas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006870000011D90417578.png" width="680" height="116" style="display:inline-block; margin:4px;width:17.997cm;height:3.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000006870000011D90417578.png" /></td></tr></table>
 
 <ul>
-<li>La capa [1], denominada aquí [ui] (interfaz de usuario), es la capa que interactúa con el usuario a través de una interfaz gráfica de usuario Swing, una interfaz de consola o una interfaz web. Su función es proporcionar datos del usuario a la capa [2] o presentar al usuario los datos proporcionados por la capa [2].</li>
-<li>La capa [2], denominada aquí [business], es la capa que aplica las denominadas reglas de negocio —es decir, la lógica específica de la aplicación— sin preocuparse por el origen de los datos que recibe ni por el destino de los resultados que produce.</li>
-<li>La capa [3], denominada aquí [DAO] (objeto de acceso a datos), es la capa que proporciona a la capa [2] datos prealmacenados (archivos, bases de datos, etc.) y almacena algunos de los resultados proporcionados por la capa [2].</li>
-<li>La capa [JDBC] es la capa estándar utilizada en Java para acceder a bases de datos. Se conoce comúnmente como el controlador JDBC del SGBD.</li>
+  <li>la capa [1], denominada aquí [ui] (Interfaz de usuario), es la capa que interactúa con el usuario, a través de una interfaz gráfica Swing, una interfaz de consola o una interfaz web. Su función es proporcionar datos procedentes del usuario a la capa [2] o bien presentar al usuario los datos proporcionados por la capa [2].
+  </li>
+  <li>La capa [2], denominada aquí [metier], es la capa que aplica las reglas denominadas de negocio, c.a.d. la lógica específica de la aplicación, sin preocuparse por el origen de los datos que se le proporcionan ni por el destino de los resultados que genera.
+  </li>
+  <li>La capa [3], denominada aquí [dao] (Data Access Object), es la capa que proporciona a la capa [2] datos pregrabados (archivos, bases de datos, ...) y que registra algunos de los resultados proporcionados por la capa [2].
+  </li>
+  <li>La capa [JDBC] es la capa estándar utilizada en Java para acceder a bases de datos. Es lo que habitualmente se denomina el controlador JDBC de SGBD.
+  </li>
 </ul>
-<p>Se han realizado numerosos esfuerzos para facilitar a los desarrolladores la escritura de estas diferentes capas. Entre ellos, JPA tiene como objetivo simplificar el desarrollo de la capa [DAO], que gestiona los denominados datos persistentes, de ahí el nombre de la API (Java Persistence API). Una solución que ha ganado terreno en los últimos años en este campo es <strong>Hibernate</strong>:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006950000011E3D831AFC.png" width="680" height="115" style="display:inline-block; margin:4px;width:17.997cm;height:3.055cm;" class="odt-zoomable" data-zoom-src="images/10000000000006950000011E3D831AFC.png" /></td></tr></table>
 
-<p>La capa [Hibernate] se sitúa entre la capa [DAO] escrita por el desarrollador y la capa [JDBC]. Hibernate es un ORM (mapeo objeto-relacional), una herramienta que tiende un puente entre el mundo relacional de las bases de datos y el mundo de los objetos manipulados por Java. El desarrollador de la capa [DAO] ya no ve la capa [JDBC] ni las tablas de la base de datos cuyo contenido desea utilizar. Solo ve la representación objetual de la base de datos, proporcionada por la capa [Hibernate]. El puente entre las tablas de la base de datos y los objetos manipulados por la capa [DAO] se establece principalmente de dos maneras:</p>
+<p>Se han realizado múltiples esfuerzos para facilitar a los desarrolladores la escritura de estas diferentes capas. Entre ellos, JPA tiene como objetivo facilitar la escritura de la capa [dao], la que gestiona los datos denominados persistentes, de ahí el nombre de API (Java Persistence Api). Una solución que ha tenido gran éxito en los últimos años en este ámbito es la de <strong>Hibernate</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006950000011E3D831AFC.png" width="680" height="115" style="display:inline-block; margin:4px;width:17.997cm;height:3.055cm;" class="odt-zoomable" data-zoom-src="images/10000000000006950000011E3D831AFC.png" /></td></tr></table>
+
+<p>La capa [Hibernate] se sitúa entre la capa [dao] escrita por el desarrollador y la capa [Jdbc]. Hibernate es un ORM (Object Relational Mapping), una herramienta que tiende un puente entre el mundo relacional de las bases de datos y el de los objetos manipulados por Java. El desarrollador de la capa [dao] ya no ve la capa [Jdbc] ni las tablas de la base de datos cuyo contenido desea explotar. Solo ve la imagen objeto de la base de datos, imagen objeto proporcionada por la capa [Hibernate]. El puente entre las tablas de la base de datos y los objetos manipulados por la capa [dao] se establece principalmente de dos maneras:</p>
 <ul>
-<li>a través de archivos de configuración de estilo XML</li>
-<li>a través de anotaciones Java en el código, una técnica disponible solo desde JDK 1.5</li>
+  <li>mediante archivos de configuración de tipo XML
+  </li>
+  <li>mediante anotaciones Java en el código, técnica disponible solo a partir de JDK 1.5
+  </li>
 </ul>
-<p>La capa [Hibernate] es una capa de abstracción diseñada para ser lo más transparente posible. El objetivo ideal es que el desarrollador de la capa [DAO] no sea en absoluto consciente de que está trabajando con una base de datos. Esto es factible si no es él quien escribe la configuración que tiende un puente entre el mundo relacional y el mundo de los objetos. Configurar este puente es bastante delicado y requiere cierta experiencia.</p>
-<p>La capa de objetos [4], que refleja la base de datos, se denomina «contexto de persistencia». Una capa [DAO] basada en Hibernate realiza operaciones de persistencia (CRUD: crear, leer, actualizar, eliminar) sobre los objetos del contexto de persistencia; Hibernate traduce estas operaciones a sentencias SQL. Para las operaciones de consulta de la base de datos (SQL SELECT), Hibernate proporciona a los desarrolladores un HQL (Hibernate Query Language) para consultar el contexto de persistencia [4] en lugar de la propia base de datos.</p>
-<p>Hibernate es popular, pero complejo de dominar. La curva de aprendizaje, que a menudo se presenta como fácil, es en realidad bastante pronunciada. Tan pronto como se tiene una base de datos con tablas que presentan relaciones uno a muchos o muchos a muchos, la configuración del puente entre la base de datos relacional y los objetos supera las capacidades de un principiante medio. Los errores de configuración pueden dar lugar a aplicaciones con un rendimiento deficiente.</p>
+
+<p>La capa [Hibernate] es una capa de abstracción que pretende ser lo más transparente posible. El objetivo ideal es que el desarrollador de la capa [dao] pueda ignorar por completo que está trabajando con una base de datos. Esto es posible si no es él quien escribe la configuración que sirve de puente entre el mundo relacional y el mundo de objetos. La configuración de este puente es bastante delicada y requiere cierta práctica.</p>
+<p>La capa [4] de los objetos, imagen de la BD, se denomina «contexto de persistencia». Una capa [dao] basada en Hibernate realiza acciones de persistencia (CRUD, create - read - update - delete) sobre los objetos del contexto de persistencia, acciones traducidas por Hibernate en órdenes SQL. Para las acciones de consulta de la base de datos (el SQL Select), Hibernate proporciona al desarrollador un lenguaje HQL (Hibernate Query Language) para consultar el contexto de persistencia [4] y no la propia BD.</p>
+<p>Hibernate es popular, pero complejo de dominar. La curva de aprendizaje, que a menudo se presenta como fácil, es en realidad bastante pronunciada. En cuanto se tiene una base de datos con tablas que tienen relaciones uno a varios o varios a varios, la configuración del puente relacional/objetos no está al alcance del principiante cualquiera. Los errores de configuración pueden entonces dar lugar a aplicaciones de bajo rendimiento.</p>
 <p>En el ámbito comercial, existía un producto equivalente a Hibernate llamado Toplink:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006C20000012271EFE4FA.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/10000000000006C20000012271EFE4FA.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006C20000012271EFE4FA.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/10000000000006C20000012271EFE4FA.png" /></td></tr></table>
 
-<p>A la luz del éxito de los productos ORM, Sun, el creador de Java, decidió estandarizar una capa ORM mediante una especificación denominada JPA, que se publicó junto con Java 5. La especificación JPA fue implementada tanto por <strong>Toplink, de</strong> , como por <strong>Hibernate</strong>. Toplink, que era un producto comercial, se ha convertido desde entonces en código abierto. Con JPA, la arquitectura anterior queda así:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006BD00000122CB1D6B40.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.027cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BD00000122CB1D6B40.png" /></td></tr></table>
+<p>Ante el éxito de los productos ORM, Sun, el creador de Java, decidió estandarizar una capa ORM mediante una especificación llamada JPA que apareció al mismo tiempo que Java 5. La especificación JPA fue implementada por los dos productos, <strong>Toplink</strong> e <strong>Hibernate</strong>. Toplink, que era un producto comercial, se ha convertido desde entonces en un producto libre. Con JPA, la arquitectura anterior pasa a ser la siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006BD00000122CB1D6B40.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.027cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BD00000122CB1D6B40.png" /></td></tr></table>
 
-<p>La capa [DAO] interactúa ahora con la especificación JPA, un conjunto de interfaces. Los desarrolladores se han beneficiado de esta estandarización. Anteriormente, si un desarrollador cambiaba su capa ORM, también tenía que cambiar su capa [DAO], que se había escrito para interactuar con un ORM específico. Ahora, escribirán una capa [DAO] que interactúe con una capa JPA. Independientemente del producto que implemente la capa JPA, la interfaz que se presenta a la capa [DAO] sigue siendo la misma.</p>
+<p>La capa [dao] interactúa ahora con la especificación JPA, un conjunto de interfaces. El desarrollador ha ganado en estandarización. Antes, si cambiaba su capa ORM, también tenía que cambiar su capa [dao], que se había escrito para interactuar con un ORM específico. Ahora, escribirá una capa [dao] que se comunicará con una capa JPA. Independientemente del producto que la implemente, la interfaz de la capa JPA presentada a la capa [dao] sigue siendo la misma.</p>
 <p>Este documento presentará ejemplos de JPA en diversos ámbitos:</p>
 <ul>
-<li>En primer lugar, nos centraremos en el puente relacional/objeto que construye la capa ORM. Este se creará utilizando anotaciones de Java 5 para bases de datos en las que encontremos relaciones de tablas del tipo:<ul>
-<li>uno a uno</li>
-<li>uno a muchos</li>
-<li>muchos a muchos </li>
+  <li>en primer lugar, nos centraremos en el puente relacional/objeto que construye la capa ORM. Este se creará mediante anotaciones de Java 5 para bases de datos en las que se encuentren relaciones entre tablas de tipo:
+    <ul>
+      <li>uno a uno
+      </li>
+      <li>uno a varios
+      </li>
+      <li>varios a varios 
+      </li>
+    </ul>
+  </li>
 </ul>
-</li>
-</ul>
-<p>Para ilustrar esta área, crearemos las siguientes arquitecturas de prueba:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006BF000001181CBAA76F.png" width="680" height="110" style="display:inline-block; margin:4px;width:17.997cm;height:2.917cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BF000001181CBAA76F.png" /></td></tr></table>
 
-<p>Nuestros programas de prueba serán aplicaciones de consola que consultarán directamente la capa JPA. Al hacerlo, exploraremos los principales métodos de la capa JPA. Trabajaremos en un entorno denominado «Java SE» (Standard Edition). JPA funciona tanto en entornos Java SE como Java EE5 (Enterprise Edition).</p>
-<ul>
-<li>Una vez que hayamos dominado tanto la configuración del puente relacional/objeto como el uso de los métodos de la capa JPA, volveremos a una arquitectura multicapa más tradicional:</li>
-</ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006F6000001712DB9AB08.png" width="680" height="141" style="display:inline-block; margin:4px;width:17.997cm;height:3.727cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F6000001712DB9AB08.png" /></td></tr></table>
+<p>Para ilustrar este ámbito, crearemos las siguientes arquitecturas de prueba:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006BF000001181CBAA76F.png" width="680" height="110" style="display:inline-block; margin:4px;width:17.997cm;height:2.917cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BF000001181CBAA76F.png" /></td></tr></table>
 
-<p>Se accederá a la capa [JPA] a través de una arquitectura de dos niveles compuesta por las capas [de negocio] y [DAO]. Se utilizará el marco Spring [7], seguido del contenedor JBoss EJB3, para enlazar estas capas entre sí.</p>
-<p>Anteriormente mencionamos que JPA está disponible tanto en entornos SE como EE5. El entorno Java EE5 proporciona numerosos servicios para acceder a datos persistentes, incluyendo grupos de conexiones, gestores de transacciones y mucho más. Puede resultar beneficioso para un desarrollador aprovechar estos servicios. El entorno Java EE5 aún no se ha adoptado de forma generalizada (mayo de 2007). Actualmente está disponible en <em>Sun Application Server 9.x (Glassfish)</em>. Un servidor de aplicaciones es, en esencia, un servidor de aplicaciones web. Si se crea una aplicación gráfica independiente utilizando Swing, no se puede utilizar el entorno EE ni los servicios que ofrece. Esto supone un problema. Estamos empezando a ver entornos EE «independientes», es decir, aquellos que pueden utilizarse fuera de un servidor de aplicaciones. Este es el caso de JBos EJB3, que utilizaremos en este documento.</p>
-<p>En un entorno EE5, las capas se implementan mediante objetos denominados EJB (Enterprise Java Beans). En versiones anteriores de EE, los EJB (EJB 2.x) se consideraban difíciles de implementar y probar, y en ocasiones ofrecían un rendimiento inferior al esperado. Se distingue entre beans «entidad» EJB 2.x y beans «sesión» EJB 2.x. En resumen, una «entidad» EJB 2.x corresponde a una fila de una tabla de base de datos, y una «sesión» EJB 2.x es un objeto utilizado para implementar las capas [de negocio] y [DAO] de una arquitectura multicapa. Una de las principales críticas a las capas implementadas con EJB es que solo pueden utilizarse dentro de contenedores EJB, un servicio proporcionado por el entorno EE. Esto complica las pruebas unitarias. Así, en el diagrama anterior, las pruebas unitarias de las capas [de negocio] y [DAO] construidas con EJB requerirían configurar un servidor de aplicaciones, una operación bastante engorrosa que no anima precisamente al desarrollador a realizar pruebas con frecuencia.</p>
-<p>El marco  <strong>Spring</strong> se creó en respuesta a la complejidad de EJB2. Spring proporciona, dentro de un entorno SE, un número significativo de los servicios que suelen ofrecer los entornos EE. Así, en la sección «Persistencia de datos» que nos ocupa aquí, Spring proporciona los grupos de conexiones y los gestores de transacciones que requieren las aplicaciones. La aparición de Spring ha fomentado una cultura de pruebas unitarias, cuya implementación se ha vuelto de repente mucho más sencilla. Spring permite la implementación de capas de aplicación utilizando objetos Java estándar (POJO, Plain Old/Ordinary Java Objects), lo que permite su reutilización en otros contextos.  Por último, integra numerosas herramientas de terceros de forma bastante transparente, en particular herramientas de persistencia como Hibernate, iBatis, ...  </p>
-<p>Java EE 5 se diseñó para subsanar las deficiencias de la especificación EE anterior. EJB 2.x ha evolucionado a EJB 3. Se trata de POJO anotados con etiquetas que los designan como objetos especiales cuando se encuentran dentro de un contenedor EJB 3. Dentro del contenedor, el EJB 3 puede aprovechar los servicios del contenedor (grupo de conexiones, gestor de transacciones, etc.). Fuera del contenedor EJB 3, el EJB 3 se convierte en un objeto Java estándar. Sus anotaciones EJB se ignoran.</p>
-<p>Anteriormente, hemos descrito Spring y JBoss EJB3 como una posible infraestructura (marco) para nuestra arquitectura de múltiples capas. Es esta infraestructura la que proporcionará los servicios que necesitamos: un grupo de conexiones y un gestor de transacciones.</p>
+<p>Nuestros programas de prueba serán aplicaciones de consola que consultarán directamente la capa JPA. En esta ocasión, descubriremos los principales métodos de la capa JPA. Nos encontraremos en un entorno denominado «Java SE» (Standard Edition). JPA funciona tanto en un entorno Java SE como en Java EE5 (Edition Entreprise).</p>
 <ul>
-<li>Con Spring, las capas se implementarán utilizando POJO. Estos accederán a los servicios de Spring (pool de conexiones, gestor de transacciones) a través de la inyección de dependencias en estos POJO: al construirlos, Spring inyecta referencias a los servicios que necesitarán.</li>
-<li>
-<p>JBoss EJB3 es un contenedor EJB capaz de ejecutarse fuera de un servidor de aplicaciones. Su principio de funcionamiento (desde la perspectiva del desarrollador) es análogo al descrito para Spring. Encontraremos pocas diferencias.</p>
-</li>
-<li>
-<p>Concluiremos este documento con un ejemplo de una aplicación web de tres capas, básica pero representativa:</p>
-</li>
+  <li>Cuando dominemos tanto la configuración del puente relacional/objeto como el uso de los métodos de la capa JPA, volveremos a una arquitectura multicapa más clásica:
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000071C0000016E67BAC4C9.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.62cm;" class="odt-zoomable" data-zoom-src="images/100000000000071C0000016E67BAC4C9.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006F6000001712DB9AB08.png" width="680" height="141" style="display:inline-block; margin:4px;width:17.997cm;height:3.727cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F6000001712DB9AB08.png" /></td></tr></table>
+
+<p>Se accederá a la capa [JPA] a través de una arquitectura de dos capas [metier] y [dao]. Se utilizará el marco Spring [7] y, a continuación, el contenedor EJB3 de JBoss para vincular estas capas entre sí.</p>
+<p>Como se ha mencionado anteriormente, JPA está disponible en los entornos SE y EE5. El entorno Java EE5 ofrece numerosos servicios en el ámbito del acceso a datos persistentes, en particular grupos de conexiones, gestores de transacciones, etc. Puede resultar interesante para un desarrollador aprovechar estos servicios. El entorno Java EE5 aún no está muy extendido (mayo de 2007). Actualmente se encuentra en el servidor de aplicaciones <em>Sun Application Server 9.x (Glassfish)</em>. Un servidor de aplicaciones es, esencialmente, un servidor de aplicaciones web. Si se crea una aplicación gráfica independiente de tipo Swing, no se puede disponer del entorno EE ni de los servicios que ofrece. Esto supone un problema. Empiezan a aparecer entornos EE «autónomos», c.a.d. que pueden utilizarse fuera de un servidor de aplicaciones. Es el caso de JBos y EJB3, que vamos a utilizar en este documento.</p>
+<p>En un entorno EE5, las capas se implementan mediante objetos denominados EJB (Enterprise Java Bean). En las versiones anteriores de EE, los EJB (EJB 2.x) tienen fama de ser difíciles de implementar y probar, y en ocasiones ofrecen un rendimiento deficiente. Se distingue entre los EJB2.x «entity» y los EJB2.x «session». En resumen, un EJB2.x «entity» es la representación de una fila de una tabla de base de datos y un EJB2.x «session» es un objeto utilizado para implementar las capas [metier], [dao] de una arquitectura multicapa. Una de las principales críticas que se hacen a las capas implementadas con EJB es que solo se pueden utilizar dentro de contenedores EJB, un servicio proporcionado por el entorno EE. Esto complica las pruebas unitarias. Así, en el esquema anterior, las pruebas unitarias de las capas [metier] y [dao] construidas con EJB requerirían la implementación de un servidor de aplicaciones, una operación bastante pesada que no anima realmente al desarrollador a realizar pruebas con frecuencia.</p>
+<p>El marco <strong>Spring</strong> surgió como respuesta a la complejidad de los EJB2. Spring proporciona, en un entorno SE, una gran cantidad de los servicios que suelen ofrecer los entornos EE. Así, en la parte de «Persistencia de datos» que nos interesa aquí, Spring proporciona los pools de conexión y los gestores de transacciones que necesitan las aplicaciones. La aparición de Spring ha favorecido la cultura de las pruebas unitarias, que de repente se han vuelto mucho más fáciles de implementar. Spring permite la implementación de las capas de una aplicación mediante objetos Java clásicos (POJO, Plain Old/Ordinary Java Object), lo que permite su reutilización en otro contexto.  Por último, integra numerosas herramientas de terceros de forma bastante transparente, en particular herramientas de persistencia como Hibernate, Ibatis, ...  </p>
+<p>Java EE5 se diseñó para corregir las deficiencias de la especificación anterior EE. Los EJB 2.x pasaron a ser los EJB3. Estos son POJOs etiquetados con anotaciones que los convierten en objetos especiales cuando se encuentran dentro de un contenedor EJB3. En este, el EJB3 podrá beneficiarse de los servicios del contenedor (pool de conexiones, gestor de transacciones, etc.). Fuera del contenedor EJB3, el EJB3 se convierte en un objeto Java normal. Sus anotaciones EJB se ignoran.</p>
+<p>En lo anterior, hemos representado Spring y JBoss EJB3 como una posible infraestructura (framework) de nuestra arquitectura multicapa. Es esta infraestructura la que proporcionará los servicios que necesitamos: un grupo de conexiones y un gestor de transacciones.</p>
+<ul>
+  <li>Con Spring, las capas se implementarán con POJOs. Estos tendrán acceso a los servicios de Spring (pool de conexiones, gestor de transacciones) mediante la inyección de dependencias en estos POJOs: durante su construcción, Spring les inyecta referencias a los servicios que van a necesitar.
+  </li>
+  <li>JBoss EJB3 es un contenedor EJB que puede funcionar fuera de un servidor de aplicaciones. Su principio de funcionamiento (para el desarrollador) es análogo al descrito para Spring. Encontraremos pocas diferencias.
+  </li>
+</ul>
+
+<ul>
+  <li>Terminaremos el documento con un ejemplo de aplicación web de tres capas, básico pero representativo:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000071C0000016E67BAC4C9.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.62cm;" class="odt-zoomable" data-zoom-src="images/100000000000071C0000016E67BAC4C9.png" /></td></tr></table>
 
 <h2 id="12-referencias">1.2. <span style="color: #4f81bd">Referencias</span></h2>
-<p>[<strong>ref1</strong>]:  <strong>Java Persistence with Hibernate, de Christian Bauer y Gavin King, publicado por Manning</strong>.</p>
-<p>[<strong>ref1</strong>] es el documento que ha servido de base para lo que sigue. Se trata de un libro exhaustivo de más de 800 páginas sobre el uso del ORM de Hibernate en dos contextos diferentes: con o sin JPA. El uso de Hibernate sin JPA sigue siendo relevante para los desarrolladores que utilizan JDK 1.4 o versiones anteriores, ya que JPA no apareció hasta JDK 1.5.</p>
-<p>Después de haber leído más de tres cuartas partes del libro y de haber ojeado el resto, me llamó la atención que todo lo que contiene este documento resulta útil. El usuario experimentado de Hibernate debería estar familiarizado con casi toda la información que se ofrece en sus 800 páginas. Christian Bauer y Gavin King han sido exhaustivos, pero rara vez llegan al extremo de describir situaciones con las que uno nunca se encontrará. Merece la pena leerlo todo. El libro está escrito en un estilo didáctico: hay un esfuerzo genuino por no dejar nada en el aire. El hecho de que se haya escrito para utilizar Hibernate tanto con JPA como sin él supone un reto para quienes solo estén interesados en una u otra de estas tecnologías. Por ejemplo, los autores describen, mediante numerosos ejemplos, el puente relacional/objeto en ambos contextos. Los conceptos utilizados son muy similares, ya que JPA se inspiró en gran medida en Hibernate. Pero hay algunas diferencias. Tanto es así que algo que es cierto para Hibernate puede que ya no lo sea para JPA, y esto acaba creando confusión en el lector.</p>
-<p>Los autores proporcionan ejemplos de aplicaciones de tres capas en el contexto de un contenedor EJB3. No tratan Spring. Veremos en un ejemplo que Spring es, sin embargo, más sencillo de usar y tiene un alcance más amplio que el contenedor JBoss EJB3 utilizado en [<strong>ref1</strong>]. No obstante, <strong>«Java Persistence with</strong> Hibernate» es un libro excelente que recomiendo por todos los fundamentos que enseña sobre los ORM.</p>
-<p>El uso de un ORM resulta complejo para un principiante.</p>
+<p>[ref1]:  <strong>Java Persistence with Hibernate,  de Christian Bauer y Gavin King, editorial Manning</strong>.</p>
+<p>[ref1] es el documento que ha servido de base para lo que sigue. Se trata de un libro exhaustivo de más de 800 páginas sobre el uso de Hibernate en dos contextos diferentes: con o sin JPA. El uso de Hibernate sin JPA sigue siendo, de hecho, una opción válida para los desarrolladores que utilizan JDK 1.4 o inferior, ya que JPA no apareció hasta la versión 1.5 de JDK.</p>
+<p>Tras haber leído más de tres cuartas partes del libro y haber ojeado el resto, me ha parecido que todo era útil en este documento. El usuario experto de Hibernate debería conocer prácticamente toda la información que se ofrece en las 800 páginas. Christian Bauer y Gavin King han sido exhaustivos, pero rara vez para describir situaciones con las que nunca nos encontraremos. Hay que leerlo todo. El libro está escrito de forma didáctica: hay una voluntad real de no dejar nada en la oscuridad. El hecho de que se haya escrito para el uso de Hibernate tanto con como sin JPA supone una dificultad para quienes solo están interesados en una u otra de estas tecnologías. Por ejemplo, los autores describen, a través de numerosos ejemplos, el puente relacional/objeto en ambos contextos. Los conceptos utilizados son muy similares, ya que JPA se ha inspirado en gran medida en Hibernate. Sin embargo, presentan algunas diferencias. De tal manera que algo que es cierto para Hibernate puede no serlo para JPA, lo que acaba creando confusión en el lector.</p>
+<p>Los autores muestran ejemplos de aplicaciones de tres capas en el contexto de un contenedor EJB3. No hablan de Spring. Veremos en un ejemplo que Spring es, sin embargo, más sencillo de usar y tiene un enfoque más global que el contenedor JBoss EJB3 utilizado en [ref1]. No obstante, «<strong>Java Persistence with Hibernate</strong>» es un libro excelente que recomiendo por todos los fundamentos que se aprenden sobre los ORM.</p>
+<p>Utilizar un ORM resulta complejo para un principiante.</p>
 <ul>
-<li>Hay conceptos que hay que comprender para configurar el puente relacional/objeto. </li>
-<li>Existe el concepto de contexto de persistencia con sus nociones de objetos en estado «persistido», «desvinculado» o «nuevo»</li>
-<li>Existen los mecanismos relacionados con la persistencia (transacciones, grupos de conexiones), que suelen ser servicios proporcionados por un contenedor</li>
-<li>Hay ajustes relacionados con el rendimiento que configurar (caché de segundo nivel)</li>
-<li>...</li>
+  <li>Hay conceptos que hay que comprender para configurar el puente relacional/objeto. 
+  </li>
+  <li>Está la noción de contexto de persistencia con sus conceptos de objetos en estado «persistente», «desvinculado» o «nuevo»
+  </li>
+  <li>Hay una mecánica en torno a la persistencia (transacciones, grupos de conexiones), generalmente servicios prestados por un contenedor
+  </li>
+  <li>Hay ajustes que realizar para el rendimiento (caché de segundo nivel)
+  </li>
+  <li>...
+  </li>
 </ul>
-<p>Presentaremos estos conceptos mediante ejemplos. No profundizaremos en la teoría que hay detrás de ellos. Nuestro objetivo es, simplemente, en cada caso, permitir que el lector comprenda el ejemplo y lo interiorice hasta el punto de poder realizar modificaciones por sí mismo o aplicarlo en un contexto diferente.</p>
+
+<p>Introduciremos estos conceptos a través de ejemplos. Haremos pocas digresiones teóricas al respecto. Nuestro objetivo es simplemente, en cada caso, permitir que el lector comprenda el ejemplo y lo asimile hasta ser capaz de introducir modificaciones por sí mismo o de reproducirlo en otro contexto.</p>
 <h2 id="13-herramientas-utilizadas">1.3. <span style="color: #4f81bd">Herramientas utilizadas</span></h2>
-<p>Los ejemplos de este documento utilizan las siguientes herramientas. Algunas se describen en los apéndices (descarga, instalación, configuración, uso). En tales casos, indicamos el número de párrafo y el número de página.</p>
+<p>Los ejemplos de este documento utilizan las siguientes herramientas. Algunas se describen en los anexos (descarga, instalación, configuración, uso). En ese caso, se indica el número de párrafo y la página.</p>
 <ul>
-<li>un JDK 1.6 (<a href="#java"><u><span style="color: #0563c1">sección 5.1</span></u></a>)</li>
-<li>El IDE de desarrollo Java Eclipse 3.2.2 (<a href="#eclipse322"><u><span style="color: #0563c1">sección 5.2</span></u></a>)</li>
-<li>el complemento Eclipse WTP (Web Tools Package) (<a href="#eclipse-callisto"><u><span style="color: #0563c1">sección 5.2.3</span></u></a>)</li>
-<li>el complemento Eclipse SQL Explorer (<a href="#sqlexplorer"><u><span style="color: #0563c1">sección 5.2.6</span></u></a>)</li>
-<li>el complemento Eclipse Hibernate Tools (<a href="#hibernate-tools"><u><span style="color: #0563c1">sección 5.2.5</span></u></a>)</li>
-<li>el complemento Eclipse TestNG (<a href="#testng"><u><span style="color: #0563c1">sección 5.2.4</span></u></a>)</li>
-<li>Contenedor de servlets Tomcat 5.5.23 (<a href="#tomcat55"><u><span style="color: #0563c1">sección 5.3</span></u></a>)</li>
-<li>SGBD Firebird 2.1 (<a href="#firebird20"><u><span style="color: #0563c1">sección 5.4</span></u></a>)</li>
-<li>SGBD MySQL 5 (<a href="#mysql5"><u><span style="color: #0563c1">sección 5.5</span></u></a>)</li>
-<li>SGBD PostgreSQL (<a href="#postgresql"><u><span style="color: #0563c1">sección 5.6</span></u></a>)</li>
-<li>SGBD Oracle 10g Express (<a href="#oracle10g"><u><span style="color: #0563c1">sección 5.7</span></u></a>)</li>
-<li>SGBD SQL Server 2005 Express (<a href="#sqlserver2005"><u><span style="color: #0563c1">sección 5.8</span></u></a>)</li>
-<li>SGBD HSQLDB (<a href="#hsqldb"><u><span style="color: #0563c1">sección 5.9</span></u></a>)</li>
-<li>SGBD Apache Derby (<a href="#db-derby"><u><span style="color: #0563c1">Sección 5.10</span></u></a>)</li>
-<li>Spring 2.1 (<a href="#spring2"><u><span style="color: #0563c1">Sección 5.11</span></u></a>)</li>
-<li>Contenedor JBoss EJB3 (<a href="#jbossejb3"><u><span style="color: #0563c1">sección 5.12</span></u></a>)</li>
+  <li>un JDK 1.6 (apartado<a href="anexos.html#java"><u><span style="color: #0563c1"> 5.1</span></u></a>)
+  </li>
+  <li>IDE para el entorno de desarrollo Java Eclipse 3.2.2 (apartado<a href="anexos.html#eclipse322"><u><span style="color: #0563c1"> 5.2</span></u></a>)
+  </li>
+  <li>plugin Eclipse WTP (Web Tools Package) (apartado<a href="anexos.html#eclipse-callisto"><u><span style="color: #0563c1"> 5.2.3</span></u></a>)
+  </li>
+  <li>Complemento de Eclipse SQL Explorer (apartado<a href="anexos.html#sqlexplorer"><u><span style="color: #0563c1"> 5.2.6</span></u></a>)
+  </li>
+  <li>Complemento Eclipse Hibernate Tools (apartado<a href="anexos.html#hibernate-tools"><u><span style="color: #0563c1"> 5.2.5</span></u></a>)
+  </li>
+  <li>Complemento Eclipse TestNG (apartado<a href="anexos.html#testng"><u><span style="color: #0563c1"> 5.2.4</span></u></a>)
+  </li>
+  <li>contenedor de servlets Tomcat 5.5.23 (apartado<a href="anexos.html#tomcat55"><u><span style="color: #0563c1"> 5.3</span></u></a>)
+  </li>
+  <li>SGBD Firebird 2.1 (apartado<a href="anexos.html#firebird20"><u><span style="color: #0563c1"> 5.4</span></u></a>)
+  </li>
+  <li>SGBD MySQL5 (apartado<a href="anexos.html#mysql5"><u><span style="color: #0563c1"> 5.5</span></u></a>)
+  </li>
+  <li>SGBD PosgreSQL (apartado<a href="anexos.html#postgresql"><u><span style="color: #0563c1"> 5.6</span></u></a>)
+  </li>
+  <li>SGBD Oracle 10g Express (apartado<a href="anexos.html#oracle10g"><u><span style="color: #0563c1"> 5.7</span></u></a>)
+  </li>
+  <li>SGBD SQL Server 2005 Express (apartado<a href="anexos.html#sqlserver2005"><u><span style="color: #0563c1"> 5.8</span></u></a>)
+  </li>
+  <li>SGBD HSQLDB (apartado<a href="anexos.html#hsqldb"><u><span style="color: #0563c1"> 5.9</span></u></a>)
+  </li>
+  <li>SGBD Apache Derby (apartado<a href="anexos.html#db-derby"><u><span style="color: #0563c1"> 5.10</span></u></a>)
+  </li>
+  <li>Spring 2.1 (apartado<a href="anexos.html#spring2"><u><span style="color: #0563c1"> 5.11</span></u></a>)
+  </li>
+  <li>Contenedor EJB3 de JBoss (apartado<a href="anexos.html#jbossejb3"><u><span style="color: #0563c1"> 5.12</span></u></a>)
+  </li>
 </ul>
-<p><a id="refheadingtoc2727472412707654"></a>
-<a id="dvp-jpa-exemples"></a></p>
-<h2 id="14-descarga-del-ejemplo-e">1.4. <span style="color: #4f81bd">Descarga del ejemplo e</span></h2>
-<p>En el sitio web de este documento, los ejemplos tratados <a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=XFHdE4"><u><span style="color: #0563c1">se</span></u></a> pueden <a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBzEAmMYmfsS6hfv1vS5xTyAZXbc04wXWuR9E9VBNnyLaA?e=XFHdE4"><u><span style="color: #0563c1">descargar</span></u></a> como un archivo ZIP que, una vez extraído, crea la siguiente carpeta:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006A2000001C4C509CA4E.png" width="680" height="181" style="display:inline-block; margin:4px;width:17.997cm;height:4.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000006A2000001C4C509CA4E.png" /></td></tr></table>
+
+<p><span id="dvp-jpa-exemples" name="dvp-jpa-exemples" class="odt-bookmark-anchor"></span></p>
+<h2 id="14-descarga-de-los-ejemplos-de-e">1.4. <span style="color: #4f81bd"><strong>Descarga de los ejemplos de e</strong></span></h2>
+<p>En la página web de este documento, los ejemplos estudiados se <a href="https://stahe.github.io/jpa-juin-2007/jpa-juin-2007.zip"><u><span style="color: #0563c1">pueden descargar</span></u></a> en forma de archivo zip que, una vez descomprimido, genera la siguiente carpeta:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006A2000001C4C509CA4E.png" width="680" height="181" style="display:inline-block; margin:4px;width:17.997cm;height:4.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000006A2000001C4C509CA4E.png" /></td></tr></table>
 
 <ul>
-<li>en [1]: la estructura de directorios de los ejemplos</li>
-<li>en [2]: la carpeta &lt;annexes&gt; contiene los elementos presentados en la sección APÉNDICES, <a href="#annexes"><u><span style="color: #0563c1">párrafo 5</span></u></a>. En concreto, la carpeta &lt;jdbc&gt; contiene los controladores JDBC para los SGBD utilizados en los ejemplos del tutorial.</li>
-<li>en [3]: la carpeta &lt;lib&gt; agrupa los distintos archivos .jar utilizados por el tutorial en 5 carpetas</li>
-<li>[4]: La carpeta &lt;lib/divers&gt; contiene los archivos:
-        - controladores JDBC para los SGBD
-        - para la herramienta de pruebas unitarias [TestNG]
-        - la herramienta de registro [log4j]</li>
+  <li>en [1]: el árbol de directorios de los ejemplos
+  </li>
+  <li>en [2]: la carpeta &lt;annexes&gt; contiene elementos presentados en la parte ANNEXES, apartado<a href="anexos.html#annexes"><u><span style="color: #0563c1"> 5</span></u></a>. En particular, la carpeta &lt;jdbc&gt; contiene los controladores JDBC de SGBD utilizados para los ejemplos del tutorial.
+  </li>
+  <li>en [3]: la carpeta &lt;lib&gt; agrupa en 5 carpetas los diferentes archivos .jar utilizados por el tutorial
+  </li>
+  <li>en [4]: la carpeta &lt;lib/divers&gt;  agrupa los archivos:
+    <ol>
+        <ul>
+          <li>los controladores Jdbc de SGBD
+          </li>
+          <li>de la herramienta de pruebas unitarias [testNG]
+          </li>
+          <li>de la herramienta de registros [log4j]
+          </li>
+        </ul>
+    </ol>
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006AB000002A2606FA89D.png" width="680" height="269" style="display:inline-block; margin:4px;width:17.997cm;height:7.107cm;" class="odt-zoomable" data-zoom-src="images/10000000000006AB000002A2606FA89D.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006AB000002A2606FA89D.png" width="680" height="269" style="display:inline-block; margin:4px;width:17.997cm;height:7.107cm;" class="odt-zoomable" data-zoom-src="images/10000000000006AB000002A2606FA89D.png" /></td></tr></table>
 
 <ul>
-<li>en [5]: los archivos de la implementación de JPA/Hibernate y las herramientas de terceros que requiere Hibernate</li>
-<li>en [6]: los archivos de la implementación de JPA/TopLink</li>
-<li>en [7]: los archivos de Spring 2.x y las herramientas de terceros que requiere Spring</li>
-<li>en [8]: los archivos del contenedor JBoss EJB3</li>
+  <li>en [5]: los archivos de la implementación JPA/Hibernate y de las herramientas de terceros necesarias para Hibernate
+  </li>
+  <li>en [6]: los archivos de la implementación JPA/Toplink
+  </li>
+  <li>en [7]: los archivos de Spring 2.x y de herramientas de terceros necesarias para Spring
+  </li>
+  <li>en [8]: los archivos del contenedor EJB3 de JBoss
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000064A000001D485AAE99C.png" width="680" height="198" style="display:inline-block; margin:4px;width:17.997cm;height:5.232cm;" class="odt-zoomable" data-zoom-src="images/100000000000064A000001D485AAE99C.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000064A000001D485AAE99C.png" width="680" height="198" style="display:inline-block; margin:4px;width:17.997cm;height:5.232cm;" class="odt-zoomable" data-zoom-src="images/100000000000064A000001D485AAE99C.png" /></td></tr></table>
 
 <ul>
-<li>en [9]: la carpeta &lt;hibernate&gt; contiene ejemplos que utilizan la capa de persistencia JPA/Hibernate</li>
-<li>en [10]: la carpeta &lt;hibernate/direct&gt; contiene ejemplos en los que la capa JPA se utiliza directamente con un programa de tipo [Main].</li>
-<li>en [11] y [12]: ejemplos en los que la capa JPA se utiliza a través de las capas [business] y [DAO] en una arquitectura multicapa, que es el caso de uso estándar. Los servicios (pool de conexiones, gestor de transacciones) utilizados por las capas [business] y [DAO] son proporcionados por Spring [11] o por JBoss EJB3 [12].</li>
+  <li>en [9]: la carpeta &lt;hibernate&gt; agrupa los ejemplos tratados con la capa de persistencia JPA/Hibernate
+  </li>
+  <li>en [10]: la carpeta &lt;hibernate/direct&gt; agrupa los ejemplos en los que la capa JPA se utiliza directamente con un programa de tipo [Main].
+  </li>
+  <li>en [11] y [12]: ejemplos en los que la capa JPA se utiliza a través de las capas [metier] y [dao] en una arquitectura multicapa, lo cual es el caso normal de uso. Los servicios (pool de conexiones, gestor de transacciones) utilizados por las capas [metier] y [dao] son proporcionados bien por Spring [11], bien por JBoss, EJB3 y [12].
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006370000012F4402DCE1.png" width="680" height="130" style="display:inline-block; margin:4px;width:17.997cm;height:3.427cm;" class="odt-zoomable" data-zoom-src="images/10000000000006370000012F4402DCE1.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006370000012F4402DCE1.png" width="680" height="130" style="display:inline-block; margin:4px;width:17.997cm;height:3.427cm;" class="odt-zoomable" data-zoom-src="images/10000000000006370000012F4402DCE1.png" /></td></tr></table>
 
 <ul>
-<li>En [13]: la carpeta &lt;toplink&gt; incluye los ejemplos de la carpeta &lt;hibernate&gt; [9], pero en esta ocasión con una capa de persistencia JPA/Toplink en lugar de JPA/Hibernate. No hay ninguna carpeta &lt;jbossejb3&gt; en [13] porque no fue posible conseguir un ejemplo que funcionara en el que la capa de persistencia fuera proporcionada por Toplink y los servicios por el contenedor JBoss EJB3.</li>
-<li>En [14]: la carpeta &lt;web&gt; contiene tres ejemplos de aplicaciones web con una capa de persistencia JPA:</li>
-<li>[15]: un ejemplo que utiliza Spring / JPA / Hibernate</li>
-<li>[16]: el mismo ejemplo con Spring / JPA / Toplink</li>
-<li>[17]: el mismo ejemplo con JBoss EJB3 / JPA / Hibernate. Este ejemplo no funciona, probablemente debido a un problema de configuración sin resolver. No obstante, se ha incluido para que el lector pueda examinarlo y, posiblemente, encontrar una solución a este problema.</li>
+  <li>En [13]: la carpeta &lt;toplink&gt; recoge los ejemplos de la carpeta &lt;hibernate&gt; [9], pero esta vez con una capa de persistencia JPA/Toplink en lugar de JPA/Hibernate.En [13] no hay carpeta &lt;jbossejb3&gt; porque no ha sido posible hacer funcionar un ejemplo en el que la capa de persistencia la proporcione Toplink y los servicios los proporcione el contenedor EJB3 de JBoss.
+  </li>
+  <li>En [14]: una carpeta &lt;web&gt; agrupa tres ejemplos de aplicaciones web con una capa de persistencia JPA:
+  </li>
+  <li>[15]: un ejemplo con Spring / JPA / Hibernate
+  </li>
+  <li>[16]: el mismo ejemplo con Spring / JPA / Toplink
+  </li>
+  <li>[17]: el mismo ejemplo con JBoss EJB3 / JPA / Hibernate. Este ejemplo no funciona, probablemente debido a un problema de configuración sin resolver. No obstante, se ha dejado para que el lector pueda estudiarlo y, eventualmente, encontrar una solución a este problema.
+  </li>
 </ul>
-<p>El tutorial hace referencia con frecuencia a esta estructura de directorios, especialmente al probar los ejemplos tratados. Se recomienda a los lectores que descarguen estos ejemplos y los instalen. En lo sucesivo, nos referiremos a la estructura de directorios descrita anteriormente como &lt;<strong>examples</strong>&gt;.</p>
-<p><a id="eclipse-libraries"></a></p>
-<h2 id="15-configuracion-del-proyecto-eclipse-para-los-ejemplos">1.5. <span style="color: #4f81bd">-Configuración del proyecto Eclipse para los ejemplos</span></h2>
-<p>Los ejemplos utilizan bibliotecas «de usuario». Se trata de archivos .jar agrupados bajo un único nombre. Cuando se incluye una biblioteca de este tipo en <em>la ruta de clases</em> de un proyecto Java, todos los archivos que contiene se incluyen en dicha ruta. Veamos cómo hacerlo en Eclipse:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007340000019CF066E0F9.png" width="680" height="152" style="display:inline-block; margin:4px;width:17.997cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000007340000019CF066E0F9.png" /></td></tr></table>
+
+<p>El tutorial hace referencia a menudo a este árbol de directorios, especialmente durante las pruebas de los ejemplos estudiados. Se invita al lector a descargar estos ejemplos e instalarlos. A partir de ahora, llamaremos &lt;<strong>ejemplos</strong>&gt; al árbol de directorios de los ejemplos descrito anteriormente.</p>
+<p><span id="eclipse-libraries" name="eclipse-libraries" class="odt-bookmark-anchor"></span></p>
+<h2 id="15-configuracion-de-los-proyectos-eclipse-de-los-ejemplos-de">1.5. <span style="color: #4f81bd"><strong>Configuración de los proyectos Eclipse de los ejemplos de</strong></span></h2>
+<p>Los ejemplos utilizan bibliotecas «de usuario». Se trata de archivos .jar agrupados bajo un mismo nombre. Cuando se incluye una biblioteca de este tipo en la <em>ruta de clases</em> de un proyecto Java, todos los archivos que contiene se incluyen en dicha ruta. Veamos cómo hacerlo en Eclipse:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007340000019CF066E0F9.png" width="680" height="152" style="display:inline-block; margin:4px;width:17.997cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000007340000019CF066E0F9.png" /></td></tr></table>
 
 <ul>
-<li>en [1]: [Ventana / Preferencias / Java / Ruta de compilación / Bibliotecas de usuario]</li>
-<li>en [2]: crear una nueva biblioteca</li>
-<li>en [3]: asígnale un nombre y confirma</li>
+  <li>en [1]: [Window / Preferences / Java / Buld Path / User Libraries]
+  </li>
+  <li>en [2]: se crea una nueva biblioteca
+  </li>
+  <li>en [3]: le damos un nombre y lo validamos
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004CB000001A00A6A37FB.png" width="614" height="208" style="display:inline-block; margin:4px;width:16.233cm;height:5.503cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CB000001A00A6A37FB.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004CB000001A00A6A37FB.png" width="614" height="208" style="display:inline-block; margin:4px;width:16.233cm;height:5.503cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CB000001A00A6A37FB.png" /></td></tr></table>
 
 <ul>
-<li>en [4]: selecciona los archivos JAR que formarán parte de la biblioteca [jpa-divers]</li>
-<li>en [5]: selecciona todos los archivos JAR de la carpeta &lt;examples&gt;/lib/divers</li>
+  <li>en [4]: seleccionamos los archivos JAR que formarán parte de la biblioteca [jpa-divers]
+  </li>
+  <li>en [5]: se seleccionan todos los archivos JAR de la carpeta &lt;ejemplos&gt;/lib/divers
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000654000001910A67AD0A.png" width="680" height="168" style="display:inline-block; margin:4px;width:17.997cm;height:4.456cm;" class="odt-zoomable" data-zoom-src="images/1000000000000654000001910A67AD0A.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000654000001910A67AD0A.png" width="680" height="168" style="display:inline-block; margin:4px;width:17.997cm;height:4.456cm;" class="odt-zoomable" data-zoom-src="images/1000000000000654000001910A67AD0A.png" /></td></tr></table>
 
 <ul>
-<li>en [6]: se ha definido la biblioteca de usuario [jpa-divers]</li>
-<li>en [7]: repita el mismo proceso para crear 4 bibliotecas más:</li>
+  <li>en [6]: se ha definido la biblioteca de usuario [jpa-divers]
+  </li>
+  <li>en [7]: se repite el mismo proceso para crear otras 4 bibliotecas:
+  </li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Biblioteca</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Carpeta JAR de la biblioteca</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Biblioteca</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Carpeta de los archivos JAR de la biblioteca</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>jpa-hibernate
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/hibernate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/hibernate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>jpa-toplink
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/toplink</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/toplink</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>jpa-spring
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/spring</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/spring</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>jpa-jbossejb3
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/jbossejb3</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;ejemplos&gt;/lib/jbossejb3</div></td></tr></table>
 
 
 
